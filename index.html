@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.E.I. VIGOTSKY - Centro Educativo Inicial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A90D9;
+            --secondary: #F5A623;
+            --accent: #7ED321;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --pink: #E91E8C;
+            --purple: #9B59B6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 8px 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-placeholder {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--secondary);
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo-placeholder .upload-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .logo-placeholder:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        .logo-text h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-pagar-nav {
+            background: linear-gradient(135deg, var(--secondary), #e67e22) !important;
+            color: white !important;
+            font-weight: 600 !important;
+            padding: 10px 20px !important;
+            border-radius: 25px !important;
+            box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
+            animation: pulse-btn 2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(245, 166, 35, 0.7); }
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #4A90D9 60%, #56CCF2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatShape 5s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; background: #FFD700; top: 20%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 60px; height: 60px; background: #FF6B6B; top: 60%; left: 80%; animation-delay: 1s; }
+        .shape:nth-child(3) { width: 100px; height: 100px; background: #4ECDC4; top: 80%; left: 20%; animation-delay: 2s; }
+        .shape:nth-child(4) { width: 50px; height: 50px; background: #FF8C00; top: 30%; left: 70%; animation-delay: 0.5s; }
+        .shape:nth-child(5) { width: 70px; height: 70px; background: #98FB98; top: 10%; left: 50%; animation-delay: 1.5s; }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero-logo-area {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .hero-logo-area:hover {
+            transform: scale(1.05);
+            border-color: var(--secondary);
+        }
+
+        .hero-logo-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-logo-placeholder {
+            text-align: center;
+            color: white;
+        }
+
+        .hero-logo-placeholder i {
+            font-size: 35px;
+            margin-bottom: 5px;
+        }
+
+        .hero-logo-placeholder p {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(14px, 2vw, 18px);
+            opacity: 0.9;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: clamp(13px, 1.5vw, 16px);
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 35px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), #e67e22);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(245,166,35,0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(245,166,35,0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 4vw, 42px);
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            background: var(--light);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image-area {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 3px dashed rgba(255,255,255,0.5);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .about-img-main .img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 18px;
+        }
+
+        .about-img-main:hover .img-overlay {
+            opacity: 1;
+        }
+
+        .about-img-main:hover {
+            transform: scale(1.02);
+        }
+
+        .img-placeholder-text {
+            text-align: center;
+        }
+
+        .img-placeholder-text i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .img-placeholder-text p {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .about-badge-float {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: white;
+            border-radius: 15px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .about-badge-float .badge-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .about-badge-float .badge-text {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .editable-field {
+            background: white;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+            cursor: text;
+            transition: all 0.3s ease;
+            outline: none;
+            min-height: 60px;
+        }
+
+        .editable-field:focus {
+            border-color: var(--primary);
+            border-style: solid;
+            background: #f0f7ff;
+            box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.1);
+        }
+
+        .editable-field[data-placeholder]:empty:before {
+            content: attr(data-placeholder);
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .info-card i {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .info-card h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .info-card p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        /* ===== CRECIMIENTO ===== */
+        .growth-section {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--purple), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: calc(50% - 30px);
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            border: 2px dashed #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 30px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 30px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: 4px solid white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .services-section {
+            background: linear-gradient(135deg, #f0f4ff, #fdf6e3);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-top: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74, 144, 217, 0.3);
+        }
+
+        .service-card * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover .service-icon,
+        .service-card:hover .service-title,
+        .service-card:hover .editable-field {
+            color: white;
+        }
+
+        .service-card:hover .editable-field {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .service-card:nth-child(2) { border-top-color: var(--secondary); }
+        .service-card:nth-child(3) { border-top-color: var(--accent); }
+        .service-card:nth-child(4) { border-top-color: var(--pink); }
+        .service-card:nth-child(5) { border-top-color: var(--purple); }
+        .service-card:nth-child(6) { border-top-color: #FF6B6B; }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .service-card:nth-child(2) .service-icon { background: linear-gradient(135deg, var(--secondary), #e67e22); }
+        .service-card:nth-child(3) .service-icon { background: linear-gradient(135deg, var(--accent), #27ae60); }
+        .service-card:nth-child(4) .service-icon { background: linear-gradient(135deg, var(--pink), #c0392b); }
+        .service-card:nth-child(5) .service-icon { background: linear-gradient(135deg, var(--purple), #6c3483); }
+        .service-card:nth-child(6) .service-icon { background: linear-gradient(135deg, #FF6B6B, #ee5a24); }
+
+        .service-card:hover .service-icon {
+            background: rgba(255,255,255,0.25) !important;
+            transform: scale(1.1);
+        }
+
+        .service-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        /* ===== GALERÍA ===== */
+        .gallery-section {
+            background: var(--dark);
+            padding: 80px 20px;
+        }
+
+        .gallery-section .section-header h2 {
+            color: white;
+        }
+
+        .gallery-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto;
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            background: linear-gradient(135deg, #2c3e50, #3d5166);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(5) { grid-column: span 2; }
+
+        .gallery-img-box {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:nth-child(1) .gallery-img-box { height: 415px; }
+        .gallery-item:nth-child(5) .gallery-img-box { height: 200px; }
+
+        .gallery-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .gallery-upload-hint {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .gallery-upload-hint i {
+            font-size: 35px;
+            margin-bottom: 10px;
+            opacity: 0.6;
+        }
+
+        .gallery-upload-hint p {
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(74,144,217,0.85), rgba(155,89,182,0.85));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 3;
+        }
+
+        .gallery-overlay i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-size: 13px;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* ===== PAGO ===== */
+        .payment-section {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(74,144,217,0.15), transparent);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .payment-section .section-header h2 {
+            color: white;
+        }
+
+        .payment-section .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .payment-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Panel de Montos */
+        .amount-panel {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 35px;
+        }
+
+        .amount-panel h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .amount-panel h3 i {
+            color: var(--secondary);
+        }
+
+        .amount-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .amount-card:hover {
+            background: rgba(74,144,217,0.2);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .amount-info h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .amount-info p {
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+        }
+
+        .amount-price {
+            text-align: right;
+        }
+
+        .amount-price .price-num {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .amount-price .price-currency {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .amount-editable {
+            background: transparent;
+            border: none;
+            border-bottom: 2px dashed rgba(255,255,255,0.3);
+            color: var(--secondary);
+            font-size: 22px;
+            font-weight: 800;
+            width: 100px;
+            text-align: right;
+            cursor: text;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .amount-editable:focus {
+            border-bottom-color: var(--secondary);
+        }
+
+        .payment-note {
+            background: rgba(245,166,35,0.15);
+            border: 1px solid rgba(245,166,35,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-note p {
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Panel de Métodos de Pago */
+        .methods-panel {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 35px;
+        }
+
+        .methods-panel h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .methods-panel h3 i {
+            color: var(--accent);
+        }
+
+        .payment-method {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .payment-method:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .method-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .method-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .method-zelle .method-icon { background: linear-gradient(135deg, #6c2ec2, #4a0e8f); color: white; }
+        .method-transfer .method-icon { background: linear-gradient(135deg, #1a5276, #2e86c1); color: white; }
+        .method-pagomovil .method-icon { background: linear-gradient(135deg, #c0392b, #e74c3c); color: white; }
+        .method-cash .method-icon { background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; }
+        .method-efectivo .method-icon { background: linear-gradient(135deg, #d68910, #f39c12); color: white; }
+
+        .method-header h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .method-header span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .method-details {
+            padding-left: 60px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .detail-row .detail-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            min-width: 80px;
+        }
+
+        .detail-editable {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.9);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: text;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            flex: 1;
+            padding: 2px 5px;
+        }
+
+        .detail-editable:focus {
+            border-bottom-color: var(--primary);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-pagar-main {
+            width: 100%;
+            background: linear-gradient(135deg, var(--secondary), #e67e22);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-pagar-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(245,166,35,0.5);
+        }
+
+        /* Modal Pago */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.7) translateY(-30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal-box h3 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .modal-form-group {
+            margin-bottom: 18px;
+        }
+
+        .modal-form-group label {
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-form-group input,
+        .modal-form-group select {
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .modal-form-group input:focus,
+        .modal-form-group select:focus {
+            border-color: var(--primary);
+            background: rgba(74,144,217,0.1);
+        }
+
+        .modal-form-group select option {
+            background: #1a1a2e;
+        }
+
+        .modal-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--secondary), #e67e22);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .modal-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245,166,35,0.5);
+        }
+
+        .modal-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .modal-success.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), #27ae60);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: white;
+            margin: 0 auto 20px;
+            animation: successPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes successPop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .modal-success h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .modal-success p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== MAPA ===== */
+        .map-section {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .map-info {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .map-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .contact-text .editable-field {
+            padding: 5px 10px;
+            margin: 0;
+            min-height: auto;
+            font-size: 13px;
+            background: transparent;
+            border: 1px dashed #ddd;
+        }
+
+        .map-embed {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            position: relative;
+            height: 450px;
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8f4f8, #d5e8ee);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .map-placeholder i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .map-placeholder h3 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .map-placeholder p {
+            color: #666;
+            font-size: 13px;
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .map-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74,144,217,0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            z-index: 500;
+            text-decoration: none;
+            animation: waBounce 2s infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes waBounce {
+            0%, 100% { box-shadow: 0 5px 25px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 5px 40px rgba(37,211,102,0.7); }
+        }
+
+        /* ===== INPUT FILE HIDDEN ===== */
+        .file-input-hidden {
+            display: none;
+        }
+
+        /* ===== VALORES ===== */
+        .values-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .values-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f8f9ff, #e8f0fe);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(74,144,217,0.15);
+        }
+
+        .value-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                gap: 5px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-grid,
+            .payment-grid,
+            .map-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .timeline-content {
+                width: calc(100% - 50px);
+                margin-left: 50px !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) { grid-column: span 2; }
+            .gallery-item:nth-child(5) { grid-column: span 2; }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(5) {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== INPUTS OCULTOS PARA IMÁGENES ===== -->
+<input type="file" id="logoInput" class="file-input-hidden" accept="image/*">
+<input type="file" id="heroLogoInput" class="file-input-hidden" accept="image/*">
+<input type="file" id="aboutImgInput" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery1" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery2" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery3" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery4" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery5" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery6" class="file-input-hidden" accept="image/*">
+<input type="file" id="gallery7" class="file-input-hidden" accept="image/*">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#inicio" class="nav-logo">
+            <div class="logo-placeholder" onclick="document.getElementById('logoInput').click()">
+                <img id="logoImg" src="" alt="" style="display:none;">
+                <div class="upload-overlay">
+                    <i class="fas fa-camera" style="color:white;font-size:14px;"></i>
+                </div>
+                <span id="logoText" style="font-size:9px;text-align:center;padding:3px;">📷 LOGO</span>
+            </div>
+            <div class="logo-text">
+                <h2>C.E.I VIGOTSKY</h2>
+                <span>Centro Educativo Inicial</span>
+            </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#crecimiento">Historia</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#pagos" class="btn-pagar-nav">💳 Pagar Mensualidad</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">⭐ Educación Inicial de Calidad</div>
+        <div class="hero-logo-area" onclick="document.getElementById('heroLogoInput').click()">
+            <img id="heroLogoImg" src="" alt="" style="display:none;">
+            <div class="hero-logo-placeholder" id="heroLogoPlaceholder">
+                <i class="fas fa-graduation-cap"></i>
+                <p>Clic para logo</p>
+            </div>
+        </div>
+        <h1>C.E.I <span>VIGOTSKY</span></h1>
+        <p class="hero-subtitle">"Construyendo el futuro, un niño a la vez"</p>
+        <p>Formamos pequeños con grandes sueños, brindando educación inicial de excelencia con amor, dedicación y los más altos estándares pedagógicos.</p>
+        <div class="hero-buttons">
+            <a href="#nosotros" class="btn-primary">
+                <i class="fas fa-info-circle"></i> Conócenos
+            </a>
+            <a href="#pagos" class="btn-secondary">
+                <i class="fas fa-credit-card"></i> Pagar Mensualidad
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number" contenteditable="true" title="Editar número">+28</div>
+                <div class="stat-label">Años de Experiencia</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" contenteditable="true" title="Editar número">+200</div>
+                <div class="stat-label">Alumnos Graduados</div>
+            </div>
+            
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" contenteditable="true" title="Editar número">100%</div>
+                <div class="stat-label">Familias Satisfechas</div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator" onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-chevron-down fa-2x"></i>
+    </div>
+</section>
+
+<!-- ===== NOSOTROS ===== -->
+<section class="section about-section" id="nosotros">
+    <div class="about-container">
+        <div class="section-header">
+            <span class="section-tag">📚 Quiénes Somos</span>
+            <h2>Conoce el C.E.I Vigotsky</h2>
+            <div class="divider"></div>
+            <p>Una institución comprometida con el desarrollo integral de cada niño</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-image-area">
+                <div class="about-img-main" onclick="document.getElementById('aboutImgInput').click()">
+                    <img id="aboutImg" src="" alt="" style="display:none;">
+                    <div class="img-placeholder-text" id="aboutPlaceholder">
+                        <i class="fas fa-image"></i>
+                        <p>📷 Clic para agregar<br>foto del colegio</p>
+                    </div>
+                    <div class="img-overlay">
+                        <i class="fas fa-camera" style="color:white;font-size:25px;"></i>
+                        <p style="color:white;margin-top:8px;font-size:13px;">Cambiar imagen</p>
+                    </div>
+                </div>
+                <div class="about-badge-float">
+                    <div class="badge-num" contenteditable="true">2009</div>
+                    <div class="badge-text">Año de fundación</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Nuestra Historia e Identidad</h2>
+
+                <div class="field-label">
+                    <i class="fas fa-pen"></i> ¿Qué es el C.E.I Vigotsky?
+                </div>
+                <div class="editable-field" contenteditable="true" data-placeholder="Escribe aquí la descripción general del colegio: qué es, cuál es su misión, qué tipo de institución es...">
+                </div>
+
+                <div class="field-label">
+                    <i class="fas fa-pen"></i> Nuestra Misión
+                </div>
+                <div class="editable-field" contenteditable="true" data-placeholder="Escribe aquí la misión del C.E.I Vigotsky...">
+                </div>
+
+                <div class="field-label">
+                    <i class="fas fa-pen"></i> Nuestra Visión
+                </div>
+                <div class="editable-field" contenteditable="true" data-placeholder="Escribe aquí la visión del C.E.I Vigotsky...">
+                </div>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Horario</h4>
+                        <p contenteditable="true" style="cursor:text;">Lun - Vie<br>7:00am - 1:00pm</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Ubicación</h4>
+                        <p contenteditable="true" style="cursor:text;">Haz clic para agregar la dirección</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Teléfono</h4>
+                        <p contenteditable="true" style="cursor:text;">+58 000-0000000</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Correo</h4>
+                        <p contenteditable="true" style="cursor:text;">ceivigotskybqto@correo.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== VALORES ===== -->
+<section class="values-section">
+    <div class="section-header">
+        <span class="section-tag">💡 Nuestros Valores</span>
+        <h2>Lo que nos define</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="values-grid">
+        <div class="value-card">
+            <div class="value-icon">❤️</div>
+            <h3 contenteditable="true">Amor y Respeto</h3>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe este valor..."></div>
+        </div>
+        <div class="value-card">
+            <div class="value-icon">🌟</div>
+            <h3 contenteditable="true">Excelencia</h3>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe este valor..."></div>
+        </div>
+        <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <h3 contenteditable="true">Compromiso</h3>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe este valor..."></div>
+        </div>
+        <div class="value-card">
+            <div class="value-icon">🎨</div>
+            <h3 contenteditable="true">Creatividad</h3>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe este valor..."></div>
+        </div>
+        <div class="value-card">
+            <div class="value-icon">👨‍👩‍👧</div>
+            <h3 contenteditable="true">Familia</h3>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe este valor..."></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CRECIMIENTO / TIMELINE ===== -->
+<section class="section growth-section" id="crecimiento">
+    <div class="section-header">
+        <span class="section-tag">📈 Nuestra Historia</span>
+        <h2>Cómo Hemos Crecido</h2>
+        <div class="divider"></div>
+        <p>Un recorrido por los momentos más importantes de nuestra institución</p>
+    </div>
+
+    <div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-year" contenteditable="true">2009</div>
+                <div class="timeline-title" contenteditable="true">Nuestros Inicios</div>
+                <div class="editable-field" contenteditable="true" data-placeholder="Describe cómo comenzó el C.E.I Vigotsky, cuántos alumnos tenían al inicio, quiénes fueron los fundadores..."></div>
+            </div>
+            <div class="timeline-dot">🏫</div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item">
+            <div class="timeline-dot">🌱</div>
+            <div class="timeline-content">
+                <div class="timeline-year" contenteditable="true">2012</div>
+                <div class="timeline-title" contenteditable="true">Primer Gran Logro</div>
+                <div class="editable-field" contenteditable="true" data-placeholder="Escribe qué pasó en este año importante para la institución..."></div>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-year" contenteditable="true">2015</div>
+                <div class="timeline-title" contenteditable="true">Expansión y Crecimiento</div>
+                <div class="editable-field" contenteditable="true" data-placeholder="¿Se ampliaron instalaciones? ¿Nuevos programas? Cuéntalo aquí..."></div>
+            </div>
+            <div class="timeline-dot">🚀</div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="timeline-item">
+            <div class="timeline-dot">🏆</div>
+            <div class="timeline-content">
+                <div class="timeline-year" contenteditable="true">2018</div>
+                <div class="timeline-title" contenteditable="true">Reconocimiento</div>
+                <div class="editable-field" contenteditable="true" data-placeholder="Premios, reconocimientos, logros importantes en este período..."></div>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-year" contenteditable="true">2024</div>
+                <div class="timeline-title" contenteditable="true">Hoy en Día</div>
+                <div class="editable-field" contenteditable="true" data-placeholder="¿Cómo está el colegio actualmente? ¿Cuántos alumnos? ¿Qué proyectos tienen?"></div>
+            </div>
+            <div class="timeline-dot">⭐</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section class="section services-section" id="servicios">
+    <div class="section-header">
+        <span class="section-tag">🎓 Oferta Educativa</span>
+        <h2>¿Qué Ofrecemos?</h2>
+        <div class="divider"></div>
+        <p>Servicios y programas diseñados para el desarrollo integral de tu pequeño</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-baby"></i></div>
+            <div class="service-title" contenteditable="true">Maternal</div>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe el programa maternal: edades, actividades, horarios..."></div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-child"></i></div>
+            <div class="service-title" contenteditable="true">Preescolar</div>
+            <div class="editable-field" contenteditable="true" data-placeholder="Describe el nivel preescolar: edades, metodología, logros..."></div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-palette"></i></div>
+            <div class="service-title" contenteditable="true">Arte y Creatividad</div>
+            <div class="editable-field" contenteditable="true" data-placeholder="Actividades artísticas, manualidades, música, danza..."></div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-running"></i></div>
+            <div class="service-title" contenteditable="true">Educación Física</div>
+            <div class="editable-field" contenteditable="true" data-placeholder="Deportes, actividades motrices, juegos recreativos..."></div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-utensils"></i></div>
+            <div class="service-title" contenteditable="true">Alimentación</div>
+            <div class="editable-field" contenteditable="true" data-placeholder="¿Ofrecen merienda? ¿Menú balanceado? Detalles aquí..."></div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-book-open"></i></div>
+            <div class="service-title" contenteditable="true">Taller de Lectura</div>
+            <div class="editable-field" contenteditable="true" data-placeholder="Programas de iniciación a la lectura, cuentos, narración..."></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALERÍA ===== -->
+<section class="gallery-section" id="galeria">
+    <div class="section-header">
+        <span class="section-tag" style="background:rgba(255,255,255,0.2);">📸 Galería</span>
+        <h2>Nuestras Instalaciones</h2>
+        <div class="divider"></div>
+        <p style="color:rgba(255,255,255,0.7);">Haz clic en cada imagen para agregar tus fotos</p>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item" onclick="document.getElementById('gallery1').click()">
+            <div class="gallery-img-box">
+                <img id="gImg1" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint1">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto Principal<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="document.getElementById('gallery2').click()">
+            <div class="gallery-img-box">
+                <img id="gImg2" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint2">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto 2<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="document.getElementById('gallery3').click()">
+            <div class="gallery-img-box">
+                <img id="gImg3" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint3">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto 3<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="document.getElementById('gallery4').click()">
+            <div class="gallery-img-box">
+                <img id="gImg4" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint4">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto 4<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="document.getElementById('gallery5').click()">
+            <div class="gallery-img-box">
+                <img id="gImg5" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint5">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto Panorámica<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="document.getElementById('gallery6').click()">
+            <div class="gallery-img-box">
+                <img id="gImg6" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint6">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto 6<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item" onclick="document.getElementById('gallery7').click()">
+            <div class="gallery-img-box">
+                <img id="gImg7" src="" alt="" style="display:none;">
+                <div class="gallery-upload-hint" id="gHint7">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>Foto 7<br>Clic para agregar</p>
+                </div>
+                <div class="gallery-overlay">
+                    <i class="fas fa-camera"></i>
+                    <span>Cambiar foto</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PAGOS ===== -->
+<section class="payment-section" id="pagos">
+    <div class="section-header">
+        <span class="section-tag" style="background:rgba(255,255,255,0.15);">💳 Pagos Online</span>
+        <h2>Pago de Mensualidad</h2>
+        <div class="divider"></div>
+        <p>Realiza el pago de forma rápida y segura a través de nuestros métodos disponibles</p>
+    </div>
+
+    <div class="payment-container">
+        <div class="payment-grid">
+            <!-- Montos -->
+            <div class="amount-panel">
+                <h3><i class="fas fa-dollar-sign"></i> Inscripción y Mensualidades</h3>
+
+                <div class="amount-card">
+                    <div class="amount-info">
+                        <h4>Mensualidad Medio Turno </h4>
+                       
+                    </div>
+                    <div class="amount-price">
+                        <div class="amount-editable" contenteditable="true" title="Editar monto">$80.00</div>
+                        <div class="price-currency">USD / mes</div>
+                    </div>
+                </div>
+
+                <div class="amount-card">
+                    <div class="amount-info">
+                        <h4>Mensualidad Turno Completo</h4>
+                       
+                    </div>
+                    <div class="amount-price">
+                        <div class="amount-editable" contenteditable="true" title="Editar monto">$95.00</div>
+                        <div class="price-currency">USD / mes</div>
+                    </div>
+                </div>
+
+                <div class="amount-card">
+                    <div class="amount-info">
+                        <h4>Inscripción</h4>
+                        <p>Pago único por año escolar</p>
+                    </div>
+                    <div class="amount-price">
+                        <div class="amount-editable" contenteditable="true" title="Editar monto">$80.00</div>
+                        <div class="price-currency">USD / año</div>
+                    </div>
+                </div>
+
+              
+                    </div>
+                </div>
+
+                <div class="payment-note">
+                    <p>⚠️ <strong style="color:var(--secondary);">Nota:</strong> <span contenteditable="true" style="color:rgba(255,255,255,0.8);">Los pagos deben realizarse antes del día 5 de cada mes. Ante cualquier duda comuníquese con administración.</span></p>
+                </div>
+
+                <button class="btn-pagar-main" onclick="openModal()">
+                    <i class="fas fa-credit-card"></i>
+                    Realizar Pago Ahora
+                </button>
+            </div>
+
+            <!-- Métodos de Pago -->
+            <div class="methods-panel">
+                <h3><i class="fas fa-wallet"></i> Métodos de Pago Disponibles</h3>
+
+                <!-- Zelle -->
+                <div class="payment-method method-zelle">
+                    <div class="method-header">
+                        <div class="method-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div>
+                            <h4>Zelle</h4>
+                            <span>Transferencia instantánea (USD)</span>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Correo/Tel:</span>
+                            <input class="detail-editable" type="text" value="correo@ejemplo.com" placeholder="Correo o teléfono Zelle">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Nombre:</span>
+                            <input class="detail-editable" type="text" value="C.E.I VIGOTSKY" placeholder="Nombre titular">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transferencia Bancaria -->
+                <div class="payment-method method-transfer">
+                    <div class="method-header">
+                        <div class="method-icon"><i class="fas fa-university"></i></div>
+                        <div>
+                            <h4>Transferencia Bancaria</h4>
+                            <span>Banco Venezuela / Banesco / Mercantil</span>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Banco:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="Banco Nacional de Credito">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Cuenta Nº:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="Número de cuenta">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">RIF/CI:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="J-143358085">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Titular:</span>
+                            <input class="detail-editable" type="text" value="C.E.I VIGOTSKY" placeholder="Nombre del titular">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pago Móvil -->
+                <div class="payment-method method-pagomovil">
+                    <div class="method-header">
+                        <div class="method-icon"><i class="fas fa-qrcode"></i></div>
+                        <div>
+                            <h4>Pago Móvil</h4>
+                            <span>Transferencia inmediata Bs.</span>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Banco:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="Banco Nacional de Credito">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Teléfono:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="0414-5510186">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Cédula:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="J-143358085">
+                        </div>
+                    </div>
+                </div>
+                        </div>
+                    </div>
+                    <div class="method-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Horario:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="Lun-Vie 7:30am - 5:00pm">
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Lugar:</span>
+                            <input class="detail-editable" type="text" value="" placeholder="Oficina de Administración">
+                        </div>
+                    </div>
+                 </div>
+                        </div>
+                    </div>
+             
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== UBICACIÓN / MAPA ===== -->
+<section class="map-section" id="ubicacion">
+    <div class="section-header">
+        <span class="section-tag">📍 Ubicación</span>
+        <h2>¿Dónde Estamos?</h2>
+        <div class="divider"></div>
+        <p>Visítanos y forma parte de nuestra familia educativa</p>
+    </div>
+
+    <div class="map-container">
+        <div class="map-grid">
+            <div class="map-info">
+                <h3>🏫 Información de Contacto</h3>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-text">
+                        <h4>Dirección</h4>
+                        <div class="editable-field" contenteditable="true" data-placeholder="">Calle 31 entre Carrera 24 y 25 </div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="contact-text">
+                        <h4>Teléfonos</h4>
+                        <div class="editable-field" contenteditable="true" data-placeholder="+58 424-5225260"></div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-text">
+                        <h4>WhatsApp</h4>
+                        <div class="editable-field" contenteditable="true" data-placeholder="+58 424-5225260"></div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-text">
+                        <h4>Correo Electrónico</h4>
+                        <div class="editable-field" contenteditable="true" data-placeholder="ceivigotskybqto@correo.com"></div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-text">
+                        <h4>Horario de Atención</h4>
+                        <div class="editable-field" contenteditable="true" data-placeholder="Lunes a Viernes: 7:30am - 12:00am / 7:30am - 4:00pm"></div>
+                    </div>
+                </div>
+
+                <a href="#" class="map-link" id="mapDirections" target="_blank">
+                    <i class="fas fa-directions"></i> Cómo llegar
+                </a>
+            </div>
+
+            <!-- MAPA DE GOOGLE -->
+            <div class="map-embed">
+                <!-- 
+                ╔══════════════════════════════════════════════════════╗
+                ║  INSTRUCCIONES PARA ACTIVAR EL MAPA:                ║
+                ║                                                      ║
+                ║  1. Ve a maps.google.com                            ║
+                ║  2. Busca la dirección del colegio                  ║
+                ║  3. Clic en "Compartir" → "Insertar mapa"          ║
+                ║  4. Copia el código iframe                           ║
+                ║  5. Reemplaza ESTE div por ese iframe               ║
+                ║                                                      ║
+                ║  O reemplaza las coordenadas en el src del iframe:  ║
+                ║  (busca TU_LAT y TU_LNG abajo y ponlas)           ║
+                ╚══════════════════════════════════════════════════════╝
+                -->
+                <iframe 
+                    src="https://maps.google.com/maps?q=C.E.I+VIGOTSKY&output=embed&z=15" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; border-radius: 20px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Ubicación C.E.I VIGOTSKY">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>C.E.I VIGOTSKY</h3>
+            <p contenteditable="true">Centro Educativo Inicial comprometido con la formación integral de nuestros niños, brindando un ambiente de amor, aprendizaje y crecimiento desde los primeros años de vida.</p>
+            <div class="social-links">
+                <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Navegación</h4>
+            <ul>
+                <li><a href="#inicio"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                <li><a href="#nosotros"><i class="fas fa-chevron-right"></i> Nosotros</a></li>
+                <li><a href="#crecimiento"><i class="fas fa-chevron-right"></i> Historia</a></li>
+                <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                <li><a href="#galeria"><i class="fas fa-chevron-right"></i> Galería</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Servicios</h4>
+            <ul>
+                <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Maternal</a></li>
+                <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Preescolar</a></li>
+                <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Arte y Creatividad</a></li>
+                <li><a href="#servicios"><i class="fas fa-chevron-right"></i> Educación Física</a></li>
+                <li><a href="#pagos"><i class="fas fa-chevron-right"></i> Pagos Online</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contacto Rápido</h4>
+            <ul>
+                <li><a href="#ubicacion"><i class="fas fa-map-marker-alt"></i> Ver Ubicación</a></li>
+                <li><a href="tel:+580000000000"><i class="fas fa-phone"></i> Llamar</a></li>
+                <li><a href="#" id="waFooter"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i> Enviar correo</a></li>
+                <li><a href="#pagos"><i class="fas fa-credit-card"></i> Pagar mensualidad</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 C.E.I Vigotsky. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ para nuestras familias</p>
+    </div>
+</footer>
+
+<!-- ===== MODAL DE PAGO ===== -->
+<div class="modal-overlay" id="payModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        
+        <div id="modalForm">
+            <h3>💳 Registrar Pago</h3>
+            <p>Completa los datos para registrar tu pago de mensualidad</p>
+
+            <div class="modal-form-group">
+                <label>Nombre del Representante</label>
+                <input type="text" placeholder="Nombre Apellido" id="payerName">
+            </div>
+
+            <div class="modal-form-group">
+                <label>Nombre del Alumno</label>
+                <input type="text" placeholder="Nombre del niño/a" id="studentName">
+            </div>
+
+            <div class="modal-form-group">
+                <label>Concepto de Pago</label>
+                <select id="paymentType">
+                    <option value="">-- Seleccionar --</option>
+                    <option value="maternal">Mensualidad Maternal</option>
+                    <option value="preescolar">Mensualidad Preescolar</option>
+                    <option value="inscripcion">Inscripción Anual</option>
+                    <option value="utiles">Útiles y Materiales</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group">
+                <label>Método de Pago Utilizado</label>
+                <select id="paymentMethod">
+                    <option value="">-- Seleccionar --</option>
+                    <option value="zelle">Zelle</option>
+                    <option value="transfer">Transferencia Bancaria</option>
+                    <option value="pagomovil">Pago Móvil</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group">
+                <label>Número de Referencia / Comprobante</label>
+                <input type="text" placeholder="Ej: 123456789" id="payRef">
+            </div>
+
+            <div class="modal-form-group">
+                <label>Monto Pagado (USD)</label>
+                <input type="number" placeholder="0.00" id="payAmount" step="0.01">
+            </div>
+
+            <button class="modal-submit" onclick="submitPayment()">
+                <i class="fas fa-check-circle"></i> Confirmar Pago
+            </button>
+        </div>
+
+        <div class="modal-success" id="modalSuccess">
+            <div class="success-icon">✓</div>
+            <h3>¡Pago Registrado!</h3>
+            <p>Tu pago ha sido registrado exitosamente. La administración del C.E.I Vigotsky verificará tu pago y te notificará por WhatsApp o correo. ¡Gracias! 🎉</p>
+            <button class="modal-submit" onclick="closeModal()" style="margin-top:20px;">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== WHATSAPP FLOTANTE ===== -->
+<a href="https://wa.me/04245225260" class="whatsapp-float" id="whatsappBtn" target="_blank" title="Contáctanos por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ── NAVBAR SCROLL ──
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // ── HAMBURGER ──
+    document.getElementById('hamburger').addEventListener('click', () => {
+        document.getElementById('navMenu').classList.toggle('active');
+    });
+
+    // Cerrar menu al hacer clic en un enlace
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('active');
+        });
+    });
+
+    // ── SUBIDA DE IMÁGENES ──
+    function setupImageUpload(inputId, imgId, placeholderId) {
+        document.getElementById(inputId).addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = document.getElementById(imgId);
+                const placeholder = placeholderId ? document.getElementById(placeholderId) : null;
+                img.src = ev.target.result;
+                img.style.display = 'block';
+                if (placeholder) placeholder.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // Logo navbar
+    document.getElementById('logoInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const img = document.getElementById('logoImg');
+            const text = document.getElementById('logoText');
+            img.src = ev.target.result;
+            img.style.display = 'block';
+            text.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Logo hero
+    document.getElementById('heroLogoInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const img = document.getElementById('heroLogoImg');
+            const placeholder = document.getElementById('heroLogoPlaceholder');
+            img.src = ev.target.result;
+            img.style.display = 'block';
+            placeholder.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // About image
+    document.getElementById('aboutImgInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const img = document.getElementById('aboutImg');
+            const placeholder = document.getElementById('aboutPlaceholder');
+            img.src = ev.target.result;
+            img.style.display = 'block';
+            placeholder.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Gallery images
+    for (let i = 1; i <= 7; i++) {
+        setupImageUpload('gallery' + i, 'gImg' + i, 'gHint' + i);
+    }
+
+    // ── MODAL DE PAGO ──
+    function openModal() {
+        document.getElementById('payModal').classList.add('active');
+        document.getElementById('modalForm').style.display = 'block';
+        document.getElementById('modalSuccess').classList.remove('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('payModal').classList.remove('active');
+        document.body.style.overflow = '';
+        // Reset form
+        document.getElementById('payerName').value = '';
+        document.getElementById('studentName').value = '';
+        document.getElementById('paymentType').value = '';
+        document.getElementById('paymentMethod').value = '';
+        document.getElementById('payRef').value = '';
+        document.getElementById('payAmount').value = '';
+    }
+
+    function submitPayment() {
+        const name = document.getElementById('payerName').value;
+        const student = document.getElementById('studentName').value;
+        const type = document.getElementById('paymentType').value;
+        const method = document.getElementById('paymentMethod').value;
+        const ref = document.getElementById('payRef').value;
+        const amount = document.getElementById('payAmount').value;
+
+        if (!name || !student || !type || !method) {
+            alert('⚠️ Por favor completa todos los campos requeridos.');
+            return;
+        }
+
+        // Mostrar éxito
+        document.getElementById('modalForm').style.display = 'none';
+        document.getElementById('modalSuccess').classList.add('show');
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.getElementById('payModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // ── ANIMACIONES AL SCROLL ──
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Aplicar animación a las tarjetas
+    document.querySelectorAll('.service-card, .value-card, .timeline-content, .amount-card, .payment-method').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // ── CONTADOR ANIMADO ──
+    function animateCounter(el, target) {
+        let current = 0;
+        const isPercent = target.includes('%');
+        const isPlus = target.includes('+');
+        const numTarget = parseInt(target.replace(/[^0-9]/g, ''));
+        const duration = 2000;
+        const step = numTarget / (duration / 16);
+
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= numTarget) {
+                current = numTarget;
+                clearInterval(timer);
+            }
+            el.textContent = (isPlus ? '+' : '') + Math.floor(current) + (isPercent ? '%' : '');
+        }, 16);
+    }
+
+    // Activar contadores cuando el hero esté visible
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.stat-number').forEach(el => {
+                    animateCounter(el, el.textContent);
+                });
+                statsObserver.disconnect();
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) statsObserver.observe(heroStats);
+
+    // ── SMOOTH SCROLL para anclas ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    console.log('%cC.E.I VIGOTSKY 🎓', 'color: #4A90D9; font-size: 20px; font-weight: bold;');
+    console.log('%cPágina web lista para personalizar! Haz clic en los campos con borde punteado para editarlos.', 'color: #666; font-size: 13px;');
+</script>
+
+</body>
+</html>
